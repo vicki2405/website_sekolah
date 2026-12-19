@@ -646,8 +646,9 @@ const industryParagraphs = computed(() => {
                                         :src="program.image"
                                         :alt="program.name"
                                         class="w-auto max-h-[180px] sm:max-h-[240px] md:max-h-[320px] lg:max-h-[460px] object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.85)] transition-all duration-700 group-hover:scale-105"
+                                        @error="(e) => { e.target.classList.add('hidden'); if(e.target.nextElementSibling) e.target.nextElementSibling.classList.remove('hidden'); }"
                                     />
-                                    <div v-else class="text-center p-6">
+                                    <div :class="{ 'hidden': program.image }" class="text-center p-6">
                                         <div class="h-24 w-24 sm:h-32 sm:w-32 lg:h-40 lg:w-40 mx-auto mb-4 rounded-3xl bg-gradient-to-br grid place-items-center text-white shadow-2xl" :class="currentTheme.gradient">
                                             <component :is="currentTheme.icon" class="h-12 w-12 sm:h-16 sm:w-16 lg:h-20 lg:w-20" />
                                         </div>
@@ -820,10 +821,11 @@ const industryParagraphs = computed(() => {
                                     :alt="img.caption || `Aktivitas ${program.name} ${idx + 1}`"
                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                     loading="lazy"
+                                    @error="(e) => e.target.classList.add('hidden')"
                                 />
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
 
-                                <div class="absolute top-3 right-3 h-9 w-9 rounded-full bg-slate-900/80 border border-white/20 text-white grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div class="absolute top-3 right-3 h-11 w-11 min-w-[44px] min-h-[44px] rounded-full bg-slate-900/80 border border-white/20 text-white grid place-items-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                                     <Maximize2 class="h-4 w-4" />
                                 </div>
 
@@ -904,6 +906,7 @@ const industryParagraphs = computed(() => {
                                     :src="activeActivityPhoto.url"
                                     :alt="activeActivityPhoto.caption || program.name"
                                     class="max-h-[75vh] w-auto max-w-full object-contain rounded-3xl"
+                                    @error="(e) => e.target.classList.add('hidden')"
                                 />
                             </div>
 

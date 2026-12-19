@@ -18,7 +18,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
-        $isAdmin = $user && method_exists($user, 'hasRole') && $user->hasRole('admin');
+        $isAdmin = $user && (!method_exists($user, 'hasRole') || !$user->hasRole('siswa'));
 
         $shared = [
             ...parent::share($request),

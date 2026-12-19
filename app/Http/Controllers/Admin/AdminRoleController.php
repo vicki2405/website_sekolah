@@ -72,7 +72,7 @@ class AdminRoleController extends Controller
 
     public function update(Request $request, Role $role)
     {
-        if (in_array($role->name, ['admin', 'superadmin'], true)) {
+        if (in_array(strtolower($role->name), ['admin', 'superadmin'], true)) {
             return redirect()->back()->with('error', 'Role ini tidak dapat diubah');
         }
 
@@ -81,6 +81,10 @@ class AdminRoleController extends Controller
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['string', Rule::exists('permissions', 'name')->where('guard_name', 'web')],
         ]);
+
+        if (in_array(strtolower($data['name']), ['superadmin', 'admin'], true)) {
+            return redirect()->back()->with('error', 'Nama role tersebut tidak diizinkan');
+        }
 
         $role->update([
             'name' => $data['name'],

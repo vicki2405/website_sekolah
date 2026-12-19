@@ -295,6 +295,7 @@ onUnmounted(() => {
                                         :src="currentPoster"
                                         :alt="`Poster PPDB SMKS Muhammadiyah 2 Genteng - ${currentPosterIndex + 1}`"
                                         class="w-full h-auto max-h-[540px] object-contain transition-transform duration-700 group-hover:scale-105"
+                                        @error="(e) => e.target.classList.add('hidden')"
                                     />
                                 </Transition>
 
@@ -662,6 +663,7 @@ onUnmounted(() => {
                                     :src="currentPoster"
                                     :alt="`Poster PPDB Fullscreen - ${currentPosterIndex + 1}`"
                                     class="max-h-[76vh] w-auto max-w-full object-contain rounded-3xl select-none"
+                                    @error="(e) => e.target.classList.add('hidden')"
                                 />
                             </Transition>
 

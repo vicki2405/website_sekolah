@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -169,11 +170,12 @@ class BackupController extends Controller
             }
 
             if ($verb === 'INSERT') {
-                if (preg_match('/\b(SELECT|UNION|LOAD_FILE|INTO\s+OUTFILE|INTO\s+DUMPFILE)\b/i', $normalized)) {
+                $unquoted = $this->stripSqlStringLiterals($normalized);
+                if (preg_match('/\b(SELECT|UNION|LOAD_FILE|INTO\s+OUTFILE|INTO\s+DUMPFILE)\b/i', $unquoted)) {
                     return redirect()->back()->with('error', 'Import gagal: Query INSERT mengandung subquery atau perintah terlarang.');
                 }
                 foreach ($this->sensitiveTables() as $sensitive) {
-                    if (preg_match('/\b' . preg_quote($sensitive, '/') . '\b/i', $normalized)) {
+                    if (preg_match('/\b' . preg_quote($sensitive, '/') . '\b/i', $unquoted)) {
                         return redirect()->back()->with('error', 'Import gagal: File backup merujuk ke tabel sensitif: ' . $sensitive);
                     }
                 }
@@ -209,6 +211,7 @@ class BackupController extends Controller
 
             Schema::enableForeignKeyConstraints();
             DB::commit();
+            Cache::flush();
         } catch (\Throwable $e) {
             try {
                 Schema::enableForeignKeyConstraints();
@@ -333,6 +336,39 @@ class BackupController extends Controller
         }
 
         return $statements;
+    }
+
+    private function stripSqlStringLiterals(string $sql): string
+    {
+        $out = '';
+        $inSingle = false;
+        $len = strlen($sql);
+
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $sql[$i];
+            if ($ch === "'") {
+                if (!$inSingle) {
+                    $inSingle = true;
+                    $out .= "''";
+                    continue;
+                }
+                if ($i + 1 < $len && $sql[$i + 1] === "'") {
+                    $i++;
+                    continue;
+                }
+                $inSingle = false;
+                continue;
+            }
+            if ($inSingle) {
+                if ($ch === '\\' && $i + 1 < $len) {
+                    $i++;
+                }
+                continue;
+            }
+            $out .= $ch;
+        }
+
+        return $out;
     }
 
     private function extractTableName(string $statement): ?string

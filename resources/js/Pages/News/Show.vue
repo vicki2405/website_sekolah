@@ -236,10 +236,11 @@ onUnmounted(() => {
                             class="w-full max-h-[520px] object-cover transition-transform duration-700 group-hover:scale-105"
                             loading="eager"
                             fetchpriority="high"
+                            @error="(e) => e.target.classList.add('hidden')"
                         />
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-6">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity flex items-end justify-between p-6">
                             <span class="text-white font-bold text-xs sm:text-sm">Klik untuk Perbesar Gambar</span>
-                            <div class="h-9 w-9 rounded-xl bg-brand-500 text-white grid place-items-center shadow-lg">
+                            <div class="h-11 w-11 min-w-[44px] min-h-[44px] rounded-xl bg-brand-500 text-white grid place-items-center shadow-lg">
                                 <Maximize2 class="w-4 h-4" />
                             </div>
                         </div>
@@ -342,6 +343,7 @@ onUnmounted(() => {
                                         :alt="rel.title"
                                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                         loading="lazy"
+                                        @error="(e) => e.target.classList.add('hidden')"
                                     />
                                     <span
                                         v-if="rel.category"
@@ -408,6 +410,7 @@ onUnmounted(() => {
                             :src="article.image || '/storage/images/logo2.png'"
                             :alt="article.title"
                             class="max-h-[80vh] w-auto max-w-full object-contain rounded-3xl shadow-2xl border border-white/15"
+                            @error="(e) => e.target.classList.add('hidden')"
                         />
                         <p class="text-white text-xs sm:text-sm font-semibold mt-4 text-center max-w-2xl px-4 line-clamp-2">
                             {{ article.title }}

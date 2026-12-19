@@ -65,10 +65,18 @@ class DatabaseSeeder extends Seeder
 
         $adminRole = Role::findOrCreate('admin', $guard);
         $superAdminRole = Role::findOrCreate('superadmin', $guard);
+        $guruRole = Role::findOrCreate('guru', $guard);
 
         $allPermissions = Permission::query()->whereIn('name', $permissions)->get();
         $adminRole->syncPermissions($allPermissions);
         $superAdminRole->syncPermissions($allPermissions);
+
+        // Guru role permissions
+        $guruPermissions = Permission::query()->whereIn('name', [
+            'admin.access.view',
+            'admin.dashboard.view',
+        ])->get();
+        $guruRole->syncPermissions($guruPermissions);
 
         if (app()->environment('local')) {
             $defaultPassword = Hash::make('password');
@@ -84,6 +92,12 @@ class DatabaseSeeder extends Seeder
                 ['name' => 'Super Admin', 'password' => $defaultPassword, 'email_verified_at' => now()],
             );
             $superAdminUser->syncRoles([$superAdminRole]);
+
+            $guruUser = User::query()->updateOrCreate(
+                ['email' => 'guru@gmail.com'],
+                ['name' => 'Guru Pengajar', 'password' => $defaultPassword, 'email_verified_at' => now()],
+            );
+            $guruUser->syncRoles([$guruRole]);
         }
 
         if (!Slider::query()->exists()) {

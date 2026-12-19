@@ -97,7 +97,8 @@ const filteredFacilities = computed(() => {
                         
                         <div class="h-64 overflow-hidden relative">
                             <img :src="facility.image" :alt="facility.title" 
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                 @error="(e) => e.target.classList.add('hidden')" />
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
                             
                             <div class="absolute bottom-6 left-6">

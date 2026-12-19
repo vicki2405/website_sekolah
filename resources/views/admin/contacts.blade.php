@@ -121,13 +121,13 @@
                                 <input type="hidden" name="existing_posters[]" value="{{ $poster }}">
                                 
                                 <div class="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-100 relative">
-                                    <img src="{{ $poster }}" alt="Poster {{ $index + 1 }}" class="w-full h-full object-contain" />
+                                    <img src="{{ $poster }}" alt="Poster {{ $index + 1 }}" class="w-full h-full object-contain" onerror="this.classList.add('hidden')" />
                                     
-                                    <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                                        <a href="{{ $poster }}" target="_blank" class="h-8 w-8 rounded-lg bg-white/90 hover:bg-white text-slate-800 grid place-items-center text-xs shadow-md" title="Buka Gambar">
+                                    <div class="absolute inset-0 bg-slate-900/40 opacity-95 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                        <a href="{{ $poster }}" target="_blank" class="h-11 w-11 min-w-[44px] min-h-[44px] rounded-xl bg-white/90 hover:bg-white text-slate-800 grid place-items-center text-xs shadow-md" title="Buka Gambar">
                                             <i class="fa-solid fa-up-right-from-square"></i>
                                         </a>
-                                        <button type="button" onclick="removePosterCard(this)" class="h-8 w-8 rounded-lg bg-rose-600 hover:bg-rose-700 text-white grid place-items-center text-xs shadow-md transition-colors" title="Hapus Poster Ini">
+                                        <button type="button" onclick="removePosterCard(this)" class="h-11 w-11 min-w-[44px] min-h-[44px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white grid place-items-center text-xs shadow-md transition-colors" title="Hapus Poster Ini">
                                             <i class="fa-solid fa-trash-can"></i>
                                         </button>
                                     </div>

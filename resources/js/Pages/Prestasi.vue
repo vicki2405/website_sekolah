@@ -303,15 +303,17 @@ const closePreview = () => {
                                 :src="item.image"
                                 :alt="item.title"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                @error="(e) => e.target.classList.add('hidden')"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent opacity-90 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300"></div>
 
                             <!-- Click to Zoom Button -->
                             <button
                                 type="button"
                                 @click="openPreview(item.image, item.title)"
-                                class="absolute top-3 right-3 h-10 w-10 rounded-full bg-white/30 backdrop-blur-md border border-white/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-300 hover:bg-white hover:text-brand-600"
+                                class="absolute top-3 right-3 h-11 w-11 min-w-[44px] min-h-[44px] rounded-full bg-white/30 backdrop-blur-md border border-white/40 text-white flex items-center justify-center opacity-90 lg:opacity-0 lg:group-hover:opacity-100 scale-100 lg:scale-90 lg:group-hover:scale-100 transition-all duration-300 hover:bg-white hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 title="Perbesar Foto"
+                                aria-label="Perbesar Foto"
                             >
                                 <Maximize2 class="w-4 h-4" />
                             </button>

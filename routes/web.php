@@ -66,7 +66,7 @@ Route::get('/dashboard', function () {
     /** @var \App\Models\User|null $user */
     $user = Auth::user();
 
-    if ($user && method_exists($user, 'can') && $user->can('admin.access.view') && $user->can('admin.dashboard.view')) {
+    if ($user && $user->can('admin.access.view') && (!method_exists($user, 'hasRole') || !$user->hasRole('siswa'))) {
         if (request()->header('X-Inertia')) {
             return Inertia::location(route('admin.dashboard'));
         }
@@ -83,15 +83,10 @@ Route::get('/dashboard', function () {
 
 Route::prefix('admin')
     ->name('admin.')
-    ->middleware(['auth', 'verified', 'permission:admin.access.view'])
+    ->middleware(['auth', 'verified', \App\Http\Middleware\EnsureAdminOrTeacher::class])
     ->group(function () {
         Route::get('/', function () {
-            $user = Auth::user();
-            if ($user && method_exists($user, 'can') && $user->can('admin.dashboard.view')) {
-                return redirect()->route('admin.dashboard');
-            }
-
-            return redirect()->route('home');
+            return redirect()->route('admin.dashboard');
         });
 
         Route::get('/dashboard', function () {
@@ -102,7 +97,7 @@ Route::prefix('admin')
                 'achievementCount'     => \Illuminate\Support\Facades\DB::table('achievements')->count(),
                 'recentNews'           => \App\Models\News::query()->latest()->take(5)->get(['id', 'title', 'slug', 'is_published', 'created_at']),
             ]);
-        })->name('dashboard')->middleware('permission:admin.dashboard.view');
+        })->middleware('permission:admin.dashboard.view')->name('dashboard');
 
         // Visitor Analytics Route
         Route::get('pengunjung', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'index'])->name('visitors.index');

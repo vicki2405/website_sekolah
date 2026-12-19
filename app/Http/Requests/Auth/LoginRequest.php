@@ -28,7 +28,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ];
     }
@@ -42,13 +42,41 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $login = (string) $this->input('email');
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'nisn';
+
+        $user = \App\Models\User::where($field, $login)->first();
+
+        if (! $user || ! \Illuminate\Support\Facades\Hash::check((string) $this->input('password'), $user->password)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
                 'email' => trans('auth.failed'),
             ]);
         }
+
+        // Enforce Single Active Session Lock for Students (non-staff / non-admin)
+        $isStaffOrAdmin = method_exists($user, 'hasAnyRole') && $user->hasAnyRole(['admin', 'superadmin', 'guru']);
+        if (! $isStaffOrAdmin) {
+            $lifetime = (int) config('session.lifetime', 120);
+            $currentSessionId = $this->session()->getId();
+
+            $activeSession = \Illuminate\Support\Facades\DB::table('sessions')
+                ->where('user_id', $user->id)
+                ->where('id', '!=', $currentSessionId)
+                ->where('last_activity', '>', time() - ($lifetime * 60))
+                ->first();
+
+            if ($activeSession) {
+                RateLimiter::hit($this->throttleKey());
+
+                throw ValidationException::withMessages([
+                    'email' => 'Akun Anda sedang aktif di perangkat lain (IP: ' . ($activeSession->ip_address ?? '127.0.0.1') . '). Silakan lapor ke Guru yang sedang mengajar untuk melakukan Reset Login.',
+                ]);
+            }
+        }
+
+        Auth::login($user, $this->boolean('remember'));
 
         RateLimiter::clear($this->throttleKey());
     }

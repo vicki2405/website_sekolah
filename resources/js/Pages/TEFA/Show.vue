@@ -92,7 +92,7 @@ const modules = [Autoplay, Pagination, Navigation, EffectCoverflow];
                             >
                                 <SwiperSlide v-for="(img, i) in tefa.gallery" :key="i" class="w-[180px] sm:w-[220px]">
                                     <div class="group rounded-2xl overflow-hidden aspect-[4/3] shadow-md border-2 border-white bg-white relative">
-                                        <img :src="img" alt="TEFA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                                        <img :src="img" alt="TEFA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" @error="(e) => e.target.classList.add('hidden')" />
                                         <div class="absolute inset-0 bg-brand-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                     </div>
                                 </SwiperSlide>

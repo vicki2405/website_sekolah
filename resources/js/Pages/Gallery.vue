@@ -144,13 +144,14 @@ onUnmounted(() => {
                                 :alt="item.title"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 loading="lazy"
+                                @error="(e) => e.target.classList.add('hidden')"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-95 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-6">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-slate-900 backdrop-blur-md">
                                     <Sparkles class="w-3 h-3 text-brand-500" />
                                     {{ item.category || 'Galeri' }}
                                 </span>
-                                <div class="h-10 w-10 rounded-full bg-brand-500 text-white grid place-items-center shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                                <div class="h-11 w-11 min-w-[44px] min-h-[44px] rounded-full bg-brand-500 text-white grid place-items-center shadow-lg transform translate-y-0 lg:translate-y-2 lg:group-hover:translate-y-0 transition-transform duration-300">
                                     <Maximize2 class="w-4 h-4" />
                                 </div>
                             </div>
@@ -232,6 +233,7 @@ onUnmounted(() => {
                                 :src="activePhoto.image"
                                 :alt="activePhoto.title"
                                 class="max-h-[75vh] w-auto max-w-full object-contain rounded-3xl"
+                                @error="(e) => e.target.classList.add('hidden')"
                             />
                         </div>
 

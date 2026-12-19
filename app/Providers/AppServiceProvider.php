@@ -26,6 +26,20 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
 
+        \Illuminate\Support\Facades\Gate::before(function ($user, $ability) {
+            if ($user && method_exists($user, 'hasRole')) {
+                if ($user->hasRole('superadmin')) {
+                    return true;
+                }
+                if ($user->hasRole('guru') && in_array($ability, [
+                    'admin.access.view',
+                    'admin.dashboard.view',
+                ])) {
+                    return true;
+                }
+            }
+        });
+
 
 
         RateLimiter::for('backup', function (Request $request) {

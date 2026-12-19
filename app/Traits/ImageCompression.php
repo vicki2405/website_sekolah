@@ -37,7 +37,7 @@ trait ImageCompression
         }
 
         if ($imageType === false) {
-            return $file->storePublicly($directory, 'public');
+            throw new \InvalidArgumentException('Format berkas tidak didukung atau berkas bukan gambar valid.');
         }
 
         $image = match ($imageType) {
@@ -55,12 +55,12 @@ trait ImageCompression
         }
 
         if (!$image) {
-            return $file->storePublicly($directory, 'public');
+            throw new \InvalidArgumentException('Gagal memproses gambar: berkas rusak atau format tidak dikenali.');
         }
 
         if (!function_exists('imagewebp')) {
             imagedestroy($image);
-            return $file->storePublicly($directory, 'public');
+            throw new \RuntimeException('Pustaka imagewebp tidak tersedia di server.');
         }
 
         $sourceWidth = imagesx($image);
@@ -103,7 +103,7 @@ trait ImageCompression
                 if (is_string($tempPath) && file_exists($tempPath)) {
                     @unlink($tempPath);
                 }
-                return $file->storePublicly($directory, 'public');
+                throw new \RuntimeException('Gagal mengompres gambar ke format WebP.');
             }
 
             $size = @filesize($tempPath);

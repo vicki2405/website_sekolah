@@ -127,7 +127,7 @@ const dindikUrl = 'https://dindik.jatimprov.go.id/';
                 class="h-full w-full relative z-10"
             >
                 <swiper-slide
-                    v-for="(slider, index) in (sliders && sliders.length > 0 ? sliders : [{ title: 'Selamat Datang di SMKS Muhammadiyah 2 Genteng', subtitle: 'Sekolah vokasi unggulan yang mencetak generasi kompeten, berakhlak mulia, dan siap kerja di era industri 4.0.', image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600', button_text: 'Lihat Profil', button_link: '/profil' }])"
+                    v-for="(slider, index) in (sliders && sliders.length > 0 ? sliders : [{ title: 'Selamat Datang di SMKS Muhammadiyah 2 Genteng', subtitle: 'Sekolah vokasi unggulan yang mencetak generasi kompeten, berakhlak mulia, dan siap kerja di era industri 4.0.', image: null, button_text: 'Lihat Profil', button_link: '/profil' }])"
                     :key="index"
                     class="group/slide h-full"
                 >
@@ -135,9 +135,11 @@ const dindikUrl = 'https://dindik.jatimprov.go.id/';
                         <!-- Background Image (Centered on building for mobile, bottom for desktop) -->
                         <div class="absolute inset-0 overflow-hidden bg-slate-950">
                             <img
+                                v-if="slider.image"
                                 :src="slider.image"
                                 :alt="slider.title"
                                 class="w-full h-full object-cover object-[center_68%] md:object-bottom transition-transform duration-1000 group-[.swiper-slide-active]/slide:scale-105"
+                                @error="(e) => e.target.classList.add('hidden')"
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-black/30 md:from-slate-950/75 md:via-slate-950/25 md:to-black/20"></div>
                         </div>
@@ -447,8 +449,9 @@ const dindikUrl = 'https://dindik.jatimprov.go.id/';
                                 :alt="item.title"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 loading="lazy"
+                                @error="(e) => { e.target.classList.add('hidden'); if(e.target.nextElementSibling) e.target.nextElementSibling.classList.remove('hidden'); }"
                             />
-                            <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-50 to-amber-100 text-amber-500">
+                            <div :class="{ 'hidden': item.image }" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-50 to-amber-100 text-amber-500">
                                 <Award class="w-16 h-16 opacity-80" />
                             </div>
                             <div v-if="item.value" class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/85 backdrop-blur-md text-amber-300 text-xs font-extrabold shadow-md border border-white/10">
@@ -669,8 +672,9 @@ const dindikUrl = 'https://dindik.jatimprov.go.id/';
                             :alt="item.title || item.description || 'Galeri SMKS Muhammadiyah 2 Genteng'"
                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                             loading="lazy"
+                            @error="(e) => e.target.classList.add('hidden')"
                         />
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-95 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5">
                             <span v-if="item.category" class="inline-block w-fit px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-brand-500 text-white mb-2">
                                 {{ item.category }}
                             </span>
@@ -722,7 +726,7 @@ const dindikUrl = 'https://dindik.jatimprov.go.id/';
                             class="rounded-3xl p-4 sm:p-5 h-56 sm:h-64 md:h-80 lg:h-96 flex items-center justify-center group transition-all duration-500 hover:scale-105"
                         >
                             <div v-if="partner.logo" class="h-full w-full flex items-center justify-center">
-                                <img :src="partner.logo" :alt="partner.name" class="w-full h-full max-w-none object-contain group-hover:scale-105 group-hover:drop-shadow-2xl transition-all duration-500">
+                                <img :src="partner.logo" :alt="partner.name" class="w-full h-full max-w-none object-contain group-hover:scale-105 group-hover:drop-shadow-2xl transition-all duration-500" @error="(e) => e.target.classList.add('hidden')">
                             </div>
                             <div v-else class="text-center">
                                 <component :is="partner.icon || Building2" class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 text-slate-400 group-hover:text-brand-500 group-hover:scale-110 transition-all duration-300" />

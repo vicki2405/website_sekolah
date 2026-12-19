@@ -167,9 +167,13 @@ const mobileBottomItems = computed(() => ([
                     <!-- Desktop Menu with Modern Hover Pill & Springy Transitions -->
                     <div class="hidden xl:flex space-x-0.5 xl:space-x-1 items-center">
                         <template v-for="item in navigation" :key="item.name">
-                            <div v-if="item.children" class="relative group" @mouseenter="activeDropdown = item.name" @mouseleave="activeDropdown = null">
+                            <div v-if="item.children" class="relative group" @mouseenter="activeDropdown = item.name" @mouseleave="activeDropdown = null" @keydown.escape="activeDropdown = null">
                                 <button
-                                    class="px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-slate-50 transition-all duration-200 flex items-center gap-1"
+                                    type="button"
+                                    aria-haspopup="true"
+                                    :aria-expanded="activeDropdown === item.name"
+                                    @click="activeDropdown = activeDropdown === item.name ? null : item.name"
+                                    class="px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-all duration-200 flex items-center gap-1"
                                     :class="{ 'text-brand-600 bg-brand-50/60 font-bold': activeDropdown === item.name || (item.children && item.children.some(child => $page.url === normalizeHref(child.href))) }"
                                 >
                                     {{ item.name }}
@@ -210,7 +214,7 @@ const mobileBottomItems = computed(() => ([
                             </div>
 
                             <Link v-else :href="item.href"
-                                  class="px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-slate-50 transition-all duration-200"
+                                  class="px-2.5 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-semibold text-slate-700 hover:text-brand-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition-all duration-200"
                                   :class="{ 'text-brand-600 bg-brand-50/60 font-bold': $page.url === normalizeHref(item.href) }">
                                 {{ item.name }}
                             </Link>
@@ -218,10 +222,10 @@ const mobileBottomItems = computed(() => ([
 
                         <div class="ml-4 flex items-center gap-4 border-l border-slate-200 pl-4">
                             <template v-if="$page.props.auth?.user">
-                                <Link :href="route('dashboard')" class="text-sm font-medium text-slate-600 hover:text-brand-600">
+                                <Link :href="route('dashboard')" class="text-sm font-medium text-slate-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg px-1.5 py-1">
                                     Dashboard
                                 </Link>
-                                <Link v-if="$page.props.auth?.isAdmin" :href="route('admin.dashboard')" class="text-sm font-medium text-slate-600 hover:text-brand-600">
+                                <Link v-if="$page.props.auth?.isAdmin" :href="route('admin.dashboard')" class="text-sm font-medium text-slate-600 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-lg px-1.5 py-1">
                                     Admin
                                 </Link>
                             </template>

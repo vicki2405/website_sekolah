@@ -205,7 +205,7 @@ onUnmounted(() => {
                             </a>
                         </div>
                         <div class="rounded-2xl overflow-hidden border border-slate-100 bg-slate-50 flex items-center justify-center p-2 sm:p-4">
-                            <img :src="orgImage" alt="Bagan Struktur Organisasi" class="max-h-[600px] w-auto max-w-full object-contain mx-auto rounded-xl hover:scale-[1.01] transition-transform duration-300" loading="lazy" />
+                            <img :src="orgImage" alt="Bagan Struktur Organisasi" class="max-h-[600px] w-auto max-w-full object-contain mx-auto rounded-xl hover:scale-[1.01] transition-transform duration-300" loading="lazy" @error="(e) => e.target.classList.add('hidden')" />
                         </div>
                     </div>
 

@@ -130,7 +130,7 @@
                 <div class="h-11 w-11 rounded-2xl bg-gradient-to-tr from-blue-700 to-blue-500 p-0.5 shadow-md shadow-blue-500/20 flex items-center justify-center overflow-hidden">
                     @if($adminLogo)
                         <div class="h-full w-full bg-white rounded-[14px] flex items-center justify-center p-1">
-                            <img src="{{ str_starts_with($adminLogo, 'http') ? $adminLogo : asset(ltrim($adminLogo, '/')) }}" class="max-h-full max-w-full object-contain" alt="Logo">
+                            <img src="{{ str_starts_with($adminLogo, 'http') ? $adminLogo : asset(ltrim($adminLogo, '/')) }}" class="max-h-full max-w-full object-contain" alt="Logo" onerror="this.classList.add('hidden')">
                         </div>
                     @else
                         <div class="h-full w-full bg-white rounded-[14px] flex items-center justify-center">
@@ -143,9 +143,14 @@
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Admin Control</span>
                 </div>
             </a>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
-                v2.0
-            </span>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100">
+                    v2.0
+                </span>
+                <button id="sidebar-close" type="button" aria-label="Tutup menu" class="lg:hidden min-w-[44px] min-h-[44px] rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
         </div>
 
         <!-- Navigation -->
@@ -269,7 +274,7 @@
                     </a>
                 @endcan
 
-                @canany(['admin.users.view', 'admin.roles.view'])
+                @canany(['admin.users.view', 'admin.roles.view', 'admin.backup.view'])
                     <p class="px-3 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2 pt-4">Sistem & Keamanan</p>
 
                     @can('admin.users.view')
@@ -311,9 +316,9 @@
     <!-- Main Content Wrapper -->
     <main class="lg:ml-72 min-h-screen flex flex-col bg-slate-100">
         <!-- Top Navbar -->
-        <header class="h-16 bg-white sticky top-0 z-30 px-6 sm:px-8 flex items-center justify-between border-b border-slate-200/90 shadow-sm">
+        <header class="h-16 bg-white sticky top-0 z-30 px-4 sm:px-6 lg:px-8 flex items-center justify-between border-b border-slate-200/90 shadow-sm">
             <div class="flex items-center gap-3">
-                <button id="sidebar-toggle" class="lg:hidden p-2 rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors">
+                <button id="sidebar-toggle" type="button" aria-label="Buka menu navigasi" class="lg:hidden min-w-[44px] min-h-[44px] rounded-xl bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200 flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-bars text-base"></i>
                 </button>
                 <div class="flex items-center gap-2">
@@ -323,9 +328,9 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 sm:gap-4">
                 <!-- Preview Live Website Button -->
-                <a href="{{ url('/') }}" target="_blank" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-600 font-bold text-xs border border-slate-200 hover:border-blue-200 transition-all shadow-sm">
+                <a href="{{ url('/') }}" target="_blank" class="inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-blue-600 font-bold text-xs border border-slate-200 hover:border-blue-200 transition-all shadow-sm">
                     <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                     <span class="hidden sm:inline">Web Publik</span>
                 </a>
@@ -348,7 +353,7 @@
         </header>
 
         <!-- Page Body -->
-        <div class="flex-1 p-6 sm:p-8 animate-fade-in max-w-7xl w-full mx-auto">
+        <div class="flex-1 p-4 sm:p-6 lg:p-8 animate-fade-in max-w-7xl w-full mx-auto">
             @yield('content')
         </div>
 
@@ -376,6 +381,7 @@
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
             const toggle = document.getElementById('sidebar-toggle');
+            const closeBtn = document.getElementById('sidebar-close');
 
             function toggleSidebar() {
                 if (!sidebar || !overlay) return;
@@ -384,6 +390,7 @@
             }
 
             toggle?.addEventListener('click', toggleSidebar);
+            closeBtn?.addEventListener('click', toggleSidebar);
             overlay?.addEventListener('click', toggleSidebar);
         });
     </script>

@@ -154,9 +154,9 @@ const carouselStyle = computed(() => {
                                     class="group w-[78vw] max-w-[28rem] shrink-0 cursor-pointer overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white sm:w-[24rem] md:w-[30rem] lg:w-[34rem]"
                                 >
                                     <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                                        <img :src="img.url" :alt="img.caption || 'Foto ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                                        <div class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/20 text-white opacity-0 scale-90 backdrop-blur transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                                        <img :src="img.url" :alt="img.caption || 'Foto ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" @error="(e) => e.target.classList.add('hidden')" />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-90 lg:opacity-0 transition-opacity duration-300 lg:group-hover:opacity-100"></div>
+                                        <div class="absolute right-3 top-3 grid h-11 w-11 min-w-[44px] min-h-[44px] place-items-center rounded-full border border-white/25 bg-white/20 text-white opacity-90 scale-100 lg:opacity-0 lg:scale-90 backdrop-blur transition-all duration-300 lg:group-hover:scale-100 lg:group-hover:opacity-100">
                                             <Maximize2 class="h-5 w-5" />
                                         </div>
                                     </div>
@@ -183,9 +183,9 @@ const carouselStyle = computed(() => {
                                     : 'group cursor-pointer overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white'"
                             >
                                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img :src="img.url" :alt="img.caption || 'Foto ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
-                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-                                    <div class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/20 text-white opacity-0 scale-90 backdrop-blur transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                                    <img :src="img.url" :alt="img.caption || 'Foto ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" @error="(e) => e.target.classList.add('hidden')" />
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-90 lg:opacity-0 transition-opacity duration-300 lg:group-hover:opacity-100"></div>
+                                    <div class="absolute right-3 top-3 grid h-11 w-11 min-w-[44px] min-h-[44px] place-items-center rounded-full border border-white/25 bg-white/20 text-white opacity-90 scale-100 lg:opacity-0 lg:scale-90 backdrop-blur transition-all duration-300 lg:group-hover:scale-100 lg:group-hover:opacity-100">
                                         <Maximize2 class="h-5 w-5" />
                                     </div>
                                 </div>
@@ -255,6 +255,7 @@ const carouselStyle = computed(() => {
                                 :src="activeLightboxPhoto.url"
                                 :alt="activeLightboxPhoto.caption || facility.title"
                                 class="max-h-[75vh] w-auto max-w-full object-contain rounded-3xl"
+                                @error="(e) => e.target.classList.add('hidden')"
                             />
                         </div>
 

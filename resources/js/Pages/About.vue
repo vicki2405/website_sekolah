@@ -574,8 +574,9 @@ const topAchievements = computed(() => {
                                     :src="achieve.image"
                                     :alt="achieve.title"
                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    @error="(e) => { e.target.classList.add('hidden'); if(e.target.nextElementSibling) e.target.nextElementSibling.classList.remove('hidden'); }"
                                 />
-                                <div v-else class="w-full h-full grid place-items-center text-slate-400">
+                                <div :class="{ 'hidden': achieve.image }" class="w-full h-full grid place-items-center text-slate-400">
                                     <Trophy class="w-12 h-12" />
                                 </div>
                             </div>

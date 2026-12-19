@@ -186,6 +186,7 @@ const formatDate = (dateString) => {
                                     :src="featured.image || '/storage/images/logo2.png'"
                                     :alt="featured.title"
                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    @error="(e) => e.target.classList.add('hidden')"
                                 />
                                 <div class="absolute top-4 left-4 flex items-center gap-2">
                                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-red-600 text-white shadow-lg shadow-red-600/40">
@@ -265,6 +266,7 @@ const formatDate = (dateString) => {
                                         :alt="item.title"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                                         loading="lazy"
+                                        @error="(e) => e.target.classList.add('hidden')"
                                     />
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                     <span

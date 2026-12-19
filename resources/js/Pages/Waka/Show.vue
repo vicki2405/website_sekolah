@@ -449,8 +449,9 @@ const programsList = [
                                             :src="waka.image"
                                             :alt="waka.title"
                                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                            @error="(e) => { e.target.classList.add('hidden'); if(e.target.nextElementSibling) e.target.nextElementSibling.classList.remove('hidden'); }"
                                         />
-                                        <div v-else class="w-full h-full flex flex-col items-center justify-center p-6 text-slate-400 bg-gradient-to-b from-slate-50 to-slate-100">
+                                        <div :class="{ 'hidden': waka.image }" class="w-full h-full flex flex-col items-center justify-center p-6 text-slate-400 bg-gradient-to-b from-slate-50 to-slate-100">
                                             <GraduationCap class="w-20 h-20 text-slate-300 mb-3 animate-bounce-subtle" />
                                             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Foto Pimpinan</span>
                                         </div>
@@ -701,7 +702,7 @@ const programsList = [
                                 class="group w-[22rem] shrink-0 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                             >
                                 <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                                    <img :src="img.url" :alt="img.caption || 'Kegiatan ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                    <img :src="img.url" :alt="img.caption || 'Kegiatan ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" @error="(e) => e.target.classList.add('hidden')" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                                 </div>
                                 <div class="p-4 border-t border-slate-100 min-h-[4rem]">
@@ -727,7 +728,7 @@ const programsList = [
                                 : 'group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1'"
                         >
                             <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                                <img :src="img.url" :alt="img.caption || 'Kegiatan ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <img :src="img.url" :alt="img.caption || 'Kegiatan ' + (idx + 1)" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" @error="(e) => e.target.classList.add('hidden')" />
                             </div>
                             <div class="p-4 border-t border-slate-100 min-h-[4rem]">
                                 <p class="text-xs font-bold text-slate-700 line-clamp-2">

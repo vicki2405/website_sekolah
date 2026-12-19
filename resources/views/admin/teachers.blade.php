@@ -458,7 +458,7 @@
                                 <button type="submit" class="text-xs text-red-500 hover:text-red-700 font-medium" onclick="return confirm('Hapus gambar ini?')">Hapus</button>
                             </form>
                         </div>
-                        <img src="{{ asset($orgImage->value) }}" alt="Struktur Organisasi" class="w-full rounded-xl shadow-sm border border-slate-100">
+                        <img src="{{ asset($orgImage->value) }}" alt="Struktur Organisasi" class="w-full rounded-xl shadow-sm border border-slate-100" onerror="this.classList.add('hidden')">
                     </div>
                 @endif
 

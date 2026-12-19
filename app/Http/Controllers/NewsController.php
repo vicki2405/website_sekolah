@@ -24,10 +24,11 @@ class NewsController extends Controller
         }
 
         if ($search && trim($search) !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('excerpt', 'like', "%{$search}%")
-                  ->orWhere('content', 'like', "%{$search}%");
+            $escapedSearch = addcslashes(trim($search), '%_');
+            $query->where(function ($q) use ($escapedSearch) {
+                $q->where('title', 'like', "%{$escapedSearch}%")
+                  ->orWhere('excerpt', 'like', "%{$escapedSearch}%")
+                  ->orWhere('content', 'like', "%{$escapedSearch}%");
             });
         }
 

@@ -49,7 +49,8 @@
                     <img id="live-logo-preview" 
                          src="{{ $currentLogo ? (str_starts_with($currentLogo, 'http') ? $currentLogo : asset(ltrim($currentLogo, '/'))) : '' }}" 
                          alt="Logo Preview" 
-                         class="max-h-full max-w-full object-contain {{ $currentLogo ? '' : 'hidden' }}">
+                         class="max-h-full max-w-full object-contain {{ $currentLogo ? '' : 'hidden' }}"
+                         onerror="this.classList.add('hidden'); document.getElementById('live-logo-fallback')?.classList.remove('hidden');">
                     <div id="live-logo-fallback" class="flex flex-col items-center justify-center text-slate-400 {{ $currentLogo ? 'hidden' : '' }}">
                         <i data-lucide="shield" class="h-6 w-6 text-blue-500"></i>
                     </div>
@@ -124,7 +125,7 @@
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Logo Aktif Saat Ini</label>
                         <div class="h-28 w-28 rounded-2xl bg-white border border-slate-200/80 p-2 flex items-center justify-center shadow-sm relative group overflow-hidden">
                             @if(!empty($settings['school_logo']))
-                                <img id="logo-preview-box" src="{{ str_starts_with($settings['school_logo'], 'http') ? $settings['school_logo'] : asset(ltrim($settings['school_logo'], '/')) }}" class="max-h-full max-w-full object-contain">
+                                <img id="logo-preview-box" src="{{ str_starts_with($settings['school_logo'], 'http') ? $settings['school_logo'] : asset(ltrim($settings['school_logo'], '/')) }}" class="max-h-full max-w-full object-contain" onerror="this.classList.add('hidden')">
                             @else
                                 <div id="logo-preview-box-empty" class="text-center text-slate-400">
                                     <i data-lucide="image-off" class="h-8 w-8 mx-auto mb-1 text-slate-300"></i>
@@ -244,7 +245,7 @@
                     <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Favicon Aktif</label>
                     <div class="h-14 w-14 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center shadow-sm">
                         @if(!empty($settings['school_favicon']))
-                            <img src="{{ str_starts_with($settings['school_favicon'], 'http') ? $settings['school_favicon'] : asset(ltrim($settings['school_favicon'], '/')) }}" class="max-h-full max-w-full object-contain">
+                            <img src="{{ str_starts_with($settings['school_favicon'], 'http') ? $settings['school_favicon'] : asset(ltrim($settings['school_favicon'], '/')) }}" class="max-h-full max-w-full object-contain" onerror="this.classList.add('hidden')">
                         @else
                             <i data-lucide="globe" class="h-6 w-6 text-slate-300"></i>
                         @endif
